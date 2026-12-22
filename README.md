@@ -54,6 +54,8 @@ This runs the domain, encoder and ViewModel tests. It also runs Robolectric scre
 
 Each screen follows MVVM with one-way data flow. The ViewModel exposes one `StateFlow` of UI state and takes events through `onEvent`. It sends one-off effects, such as navigation or messages, through a channel.
 
-## Credits
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 The Manrope font is licensed under the SIL Open Font License (see `MANROPE-OFL.txt`).
