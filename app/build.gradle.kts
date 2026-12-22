@@ -8,6 +8,8 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+val appVersion = "1.0.0" // x-release-please-version
+
 android {
     namespace = "dev.samuelba.apps"
     compileSdk = 37
@@ -16,13 +18,27 @@ android {
         applicationId = "dev.samuelba.apps.qrscanner"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionName = appVersion
+        versionCode = appVersion.split('.').map(String::toInt).let { (major, minor, patch) ->
+            major * 1_000_000 + minor * 1_000 + patch
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            providers.environmentVariable("ANDROID_KEYSTORE_PATH").orNull?.let { path ->
+                storeFile = file(path)
+                storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").orNull
+                keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").orNull
+                keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").orNull
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile != null }
         }
     }
 

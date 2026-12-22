@@ -39,6 +39,28 @@ You can also open this folder in Android Studio and press **Run**.
 
 This runs the domain, encoder and ViewModel tests. It also runs Robolectric screenshot tests, which write PNG renders of every screen to `build/screenshots/`.
 
+## Releases
+
+[release-please](https://github.com/googleapis/release-please) keeps a release pull request open from the [Conventional Commits](https://www.conventionalcommits.org/) on `main`. Merging it tags `vX.Y.Z`, updates `CHANGELOG.md` and the version in `app/build.gradle.kts`, and the release workflow then attaches a signed app bundle (`.aab`, for Google Play) and APK to the GitHub release. The version code follows the version: `1.2.3` becomes `1002003`.
+
+The release workflow signs with your upload key. Create it once and keep a backup, because Play only accepts updates signed with it:
+
+```bash
+keytool -genkeypair -v -keystore upload.jks -keyalg RSA -keysize 4096 -validity 10000 -alias upload
+```
+
+Then add these repository secrets:
+
+| Secret | Value |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 upload.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | The keystore password |
+| `ANDROID_KEY_ALIAS` | `upload` |
+| `ANDROID_KEY_PASSWORD` | The key password |
+| `RELEASE_PLEASE_TOKEN` | Optional: a fine-grained token, so CI also runs on the release pull request |
+
+To build a signed bundle locally, set `ANDROID_KEYSTORE_PATH` and the three other variables, then run `./gradlew bundleRelease`.
+
 ## Structure
 
 | Module | Role |
