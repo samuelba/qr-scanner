@@ -58,6 +58,9 @@ jobs:
           trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
           ./gradlew bundleRelease assembleRelease
 
+      - name: Check R8 kept the ML Kit constructors
+        run: .github/scripts/check-registrars.sh app/build/outputs/apk/release/app-release.apk
+
       - name: Attach the files and publish the release
         env:
           GH_TOKEN: ${{ github.token }}
