@@ -1,5 +1,6 @@
 package dev.samuelba.apps.feature.scanner
 
+import android.Manifest
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -13,11 +14,14 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
+import com.google.mlkit.common.sdkinternal.MlKitContext
 import dev.samuelba.apps.core.designsystem.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -36,6 +40,24 @@ class ScannerScreenshotTest {
             AppTheme { ScannerScreen(state = ScannerUiState(), snackbar = SnackbarHostState(), onEvent = {}) }
         }
         save("scanner-permission")
+    }
+
+    @Test
+    fun liveScanner() {
+        val application = RuntimeEnvironment.getApplication()
+        MlKitContext.initializeIfNeeded(application)
+        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
+        compose.setContent {
+            AppTheme {
+                ScannerScreen(
+                    state = ScannerUiState(canFlipCamera = true),
+                    snackbar = SnackbarHostState(),
+                    onEvent = {},
+                )
+            }
+        }
+        compose.mainClock.advanceTimeBy(900)
+        save("scanner-live")
     }
 
     @Test
