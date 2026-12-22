@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.0.0 (2026-12-22)
+
+
+### Features
+
+* add QR Scanner Android app ([7ddd81c](https://github.com/samuelba/qr-scanner/commit/7ddd81c01a9ab0efe501c9b1e3f392f31fe06699))
+* show the privacy policy and open-source licences in Settings ([415e236](https://github.com/samuelba/qr-scanner/commit/415e2360e9af00a3db869b816f87f5ced69463ce))
+
+
+### Bug Fixes
+
+* drop unneeded permissions and keep history out of cloud backups ([130ccb6](https://github.com/samuelba/qr-scanner/commit/130ccb6c5c7cbeabf19ebeb0dbe85ec8353e6354))
+* hide copied passwords and label controls for screen readers ([b24f953](https://github.com/samuelba/qr-scanner/commit/b24f953b9ae7fb415b689438c62bbf20775a734e))
