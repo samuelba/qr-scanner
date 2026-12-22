@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.svg" width="128" height="128" alt="QR Scanner app icon">
+</p>
+
 # QR Scanner
 
 An Android app for scanning and creating QR codes and barcodes. It is built with Kotlin, Jetpack Compose and Material 3.
