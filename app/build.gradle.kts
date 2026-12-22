@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.aboutlibraries)
 }
 
-val appVersion = "1.0.0" // x-release-please-version
+val appVersion = "1.0.1" // x-release-please-version
 
 android {
     namespace = "dev.samuelba.apps"

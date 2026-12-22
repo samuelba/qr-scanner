@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/samuelba/qr-scanner/compare/v1.0.0...v1.0.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* keep ML Kit registrar constructors in release builds ([5af4f80](https://github.com/samuelba/qr-scanner/commit/5af4f80645432207142c9a4dfa67173d71b9ec4f))
+
 ## 1.0.0 (2026-12-22)
 
 
