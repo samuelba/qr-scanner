@@ -1,0 +1,28 @@
+QR Scanner reads QR codes and barcodes the moment they are in view, shows you what is inside, and lets you act on it in one tap.
+
+<b>Scan</b>
+• QR codes and all common barcodes: EAN, UPC, Code 128, Code 39, Code 93, ITF, Codabar, Data Matrix, Aztec and PDF417
+• Scan from the camera, or from a picture in your gallery
+• Torch, zoom and front camera for hard-to-reach codes
+
+<b>Act on what you scan</b>
+• Join Wi-Fi networks without typing the password
+• See the full address of a link before you open it
+• Save contacts and calendar events, call, text or email, open a location in your maps app, or look up a product
+• Copy or share anything you scanned
+
+<b>Create</b>
+• Make QR codes for links, Wi-Fi, text, email, phone numbers, SMS and contacts
+• Make barcodes in EAN, UPC, Code 128, ITF and more
+• Pick a colour, then save the picture or share it
+
+<b>History</b>
+• Every code you scan or create is kept on your phone
+• Search, filter and star the ones you need again
+• Turn history off whenever you like
+
+<b>Made to stay out of your way</b>
+• No account and no ads
+• Light and dark theme, with wallpaper colours on Android 12 and later
+
+QR Code is a registered trademark of DENSO WAVE INCORPORATED.

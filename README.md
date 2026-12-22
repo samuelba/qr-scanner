@@ -61,6 +61,15 @@ Then add these repository secrets:
 
 To build a signed bundle locally, set `ANDROID_KEYSTORE_PATH` and the three other variables, then run `./gradlew bundleRelease`.
 
+## Play Store listing
+
+The store text, icon, feature graphic and phone screenshots are in `fastlane/metadata/android/en-US`. The screenshots frame the screen renders of the unit tests, so after a UI change run:
+
+```bash
+./gradlew testDebugUnitTest
+docs/play-store/render.sh   # needs Google Chrome and ImageMagick
+```
+
 ## Structure
 
 | Module | Role |
