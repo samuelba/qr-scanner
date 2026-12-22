@@ -1,1 +1,1 @@
-QR Scanner
+QR Scanner: Scan & Create

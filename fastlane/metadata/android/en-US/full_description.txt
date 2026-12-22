@@ -22,6 +22,7 @@ QR Scanner reads QR codes and barcodes the moment they are in view, shows you wh
 • Turn history off whenever you like
 
 <b>Made to stay out of your way</b>
+• Works offline: the app has no internet access, so what you scan stays on your phone unless you share it
 • No account and no ads
 • Light and dark theme, with wallpaper colours on Android 12 and later
 
