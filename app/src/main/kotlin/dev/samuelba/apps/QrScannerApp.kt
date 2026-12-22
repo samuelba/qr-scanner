@@ -149,8 +149,9 @@ fun QrScannerApp(darkTheme: Boolean) {
                     },
                     onScan = { navigate(TopLevel.SCAN) },
                 )
-                settingsScreen()
+                settingsScreen(onOpenLicenses = { navController.navigate(LicensesDestination) })
                 resultScreen(onBack = { navController.popBackStack() })
+                licensesScreen(onBack = { navController.popBackStack() })
             }
         }
     }

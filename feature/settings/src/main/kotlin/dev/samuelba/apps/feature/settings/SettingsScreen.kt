@@ -1,7 +1,9 @@
 package dev.samuelba.apps.feature.settings
 
+import android.content.Intent
 import android.os.Build
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,11 +21,14 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.ContentPaste
+import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.Vibration
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -45,23 +50,31 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.samuelba.apps.core.designsystem.component.AppHeader
 import dev.samuelba.apps.core.designsystem.component.AppLogo
 import dev.samuelba.apps.core.designsystem.component.SectionLabel
+import dev.samuelba.apps.core.designsystem.component.launchSafely
 import dev.samuelba.apps.core.designsystem.theme.AppBrand
 import dev.samuelba.apps.core.model.ThemeMode
 
 @Composable
-internal fun SettingsEntry(viewModel: SettingsViewModel = hiltViewModel()) {
+internal fun SettingsEntry(onOpenLicenses: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    SettingsScreen(state = state, onEvent = viewModel::onEvent)
+    SettingsScreen(state = state, onEvent = viewModel::onEvent, onOpenLicenses = onOpenLicenses)
 }
 
 @Composable
-internal fun SettingsScreen(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
+internal fun SettingsScreen(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    onOpenLicenses: () -> Unit = {},
+) {
     val settings = state.settings
+    val context = LocalContext.current
+    val privacyPolicyUrl = stringResource(R.string.settings_privacy_url)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -123,6 +136,20 @@ internal fun SettingsScreen(state: SettingsUiState, onEvent: (SettingsEvent) -> 
                             onChange = { onEvent(SettingsEvent.DynamicColorChanged(it)) },
                         )
                     }
+                }
+
+                SettingsGroup(stringResource(R.string.settings_about)) {
+                    LinkRow(
+                        icon = Icons.Rounded.PrivacyTip,
+                        title = stringResource(R.string.settings_privacy),
+                        onClick = { context.launchSafely(Intent(Intent.ACTION_VIEW, privacyPolicyUrl.toUri())) },
+                    )
+                    RowDivider()
+                    LinkRow(
+                        icon = Icons.Rounded.Description,
+                        title = stringResource(R.string.settings_licenses),
+                        onClick = onOpenLicenses,
+                    )
                 }
                 Spacer(Modifier.height(16.dp))
             }
@@ -205,6 +232,26 @@ private fun ToggleRow(
             Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+@Composable
+private fun LinkRow(icon: ImageVector, title: String, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        SettingIcon(icon)
+        Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        Icon(
+            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

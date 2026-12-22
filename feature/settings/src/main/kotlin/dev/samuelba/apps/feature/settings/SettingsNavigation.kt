@@ -7,6 +7,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object SettingsDestination
 
-fun NavGraphBuilder.settingsScreen() {
-    composable<SettingsDestination> { SettingsEntry() }
+fun NavGraphBuilder.settingsScreen(onOpenLicenses: () -> Unit) {
+    composable<SettingsDestination> { SettingsEntry(onOpenLicenses) }
 }
