@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kind_text">Text</string>
+    <string name="kind_url">Website</string>
+    <string name="kind_wifi">Wi-Fi</string>
+    <string name="kind_email">Email</string>
+    <string name="kind_phone">Phone</string>
+    <string name="kind_sms">Message</string>
+    <string name="kind_geo">Location</string>
+    <string name="kind_contact">Contact</string>
+    <string name="kind_event">Event</string>
+    <string name="kind_product">Product</string>
+</resources>

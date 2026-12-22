@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="result_back">Back</string>
+    <string name="result_favorite">Favourite</string>
+    <string name="result_delete">Delete</string>
+    <string name="result_cancel">Cancel</string>
+    <string name="result_delete_title">Delete this code?</string>
+    <string name="result_delete_body">It will be removed from your history.</string>
+    <string name="result_scanned">Scanned</string>
+    <string name="result_created">Created</string>
+    <string name="result_details">Details</string>
+    <string name="result_picture">Code picture</string>
+    <string name="result_save_picture">Save</string>
+    <string name="result_share_picture">Share</string>
+    <string name="result_share_title">Share</string>
+    <string name="result_copied">Copied to clipboard</string>
+    <string name="result_no_app">No app on this phone can do that</string>
+    <string name="result_picture_saved">Saved to Pictures › QR Scanner</string>
+    <string name="result_picture_failed">The picture couldn\'t be saved</string>
+    <string name="result_storage_denied">QR Scanner needs storage access to save pictures</string>
+    <string name="result_wifi_open">Open network</string>
+    <string name="result_wifi_saved">Network saved. Your phone joins it when it\'s in range.</string>
+    <string name="result_wifi_already_saved">This network is already saved on your phone</string>
+    <string name="result_wifi_password_copied">Password copied. Pick the network and paste it.</string>
+
+    <string name="result_action_open">Open link</string>
+    <string name="result_action_wifi">Join Wi-Fi</string>
+    <string name="result_action_password">Copy password</string>
+    <string name="result_action_email">Send email</string>
+    <string name="result_action_call">Call</string>
+    <string name="result_action_sms">Message</string>
+    <string name="result_action_map">Open map</string>
+    <string name="result_action_contact">Add contact</string>
+    <string name="result_action_event">Add to calendar</string>
+    <string name="result_action_product">Find product</string>
+    <string name="result_action_search">Search web</string>
+    <string name="result_action_copy">Copy</string>
+    <string name="result_action_share_text">Share text</string>
+
+    <string name="result_field_link">Link</string>
+    <string name="result_field_network">Network</string>
+    <string name="result_field_password">Password</string>
+    <string name="result_field_security">Security</string>
+    <string name="result_field_to">To</string>
+    <string name="result_field_subject">Subject</string>
+    <string name="result_field_message">Message</string>
+    <string name="result_field_phone">Phone</string>
+    <string name="result_field_coordinates">Coordinates</string>
+    <string name="result_field_place">Place</string>
+    <string name="result_field_name">Name</string>
+    <string name="result_field_company">Company</string>
+    <string name="result_field_email">Email</string>
+    <string name="result_field_address">Address</string>
+    <string name="result_field_title">Title</string>
+    <string name="result_field_starts">Starts</string>
+    <string name="result_field_ends">Ends</string>
+    <string name="result_field_where">Where</string>
+    <string name="result_field_notes">Notes</string>
+    <string name="result_field_code">Code</string>
+</resources>

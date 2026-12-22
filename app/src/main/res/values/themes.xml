@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_window">#FFFBF8FF</color>
+    <color name="app_splash">#FF15112E</color>
+
+    <style name="Theme.QrScanner" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/app_window</item>
+    </style>
+</resources>

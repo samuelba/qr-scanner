@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scanner_hint">Point at a QR code or barcode</string>
+    <string name="scanner_light">Light</string>
+    <string name="scanner_scan_image">Scan image</string>
+    <string name="scanner_flip_short">Flip</string>
+    <string name="scanner_flip_camera">Switch camera</string>
+    <string name="scanner_zoom_in">Zoom in</string>
+    <string name="scanner_zoom_out">Zoom out</string>
+    <string name="scanner_no_code_in_image">No code found in that picture</string>
+    <string name="scanner_image_unreadable">That picture couldn\'t be opened</string>
+    <string name="scanner_permission_title">Scan codes with your camera</string>
+    <string name="scanner_permission_body">QR Scanner uses the camera only to read QR codes and barcodes. Nothing leaves your phone.</string>
+    <string name="scanner_permission_allow">Allow camera</string>
+    <string name="scanner_scan_image_instead">Scan a picture instead</string>
+    <string name="scanner_camera_unavailable_title">Camera unavailable</string>
+    <string name="scanner_camera_unavailable_body">Another app may be using the camera. Try again, or scan a code from your pictures.</string>
+    <string name="scanner_camera_retry">Try again</string>
+    <string name="scanner_choose_code">Pick a code</string>
+    <string name="scanner_choose_code_body">This picture holds %1$d codes.</string>
+</resources>

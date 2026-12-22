@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_tagline">Scan and create QR codes and barcodes</string>
+    <string name="settings_version">Version %1$s · works offline</string>
+    <string name="settings_scanning">Scanning</string>
+    <string name="settings_vibrate">Vibrate</string>
+    <string name="settings_vibrate_body">A short buzz when a code is found</string>
+    <string name="settings_beep">Beep</string>
+    <string name="settings_beep_body">Play a sound when a code is found</string>
+    <string name="settings_copy">Copy automatically</string>
+    <string name="settings_copy_body">Put every scanned code on the clipboard</string>
+    <string name="settings_history">Keep history</string>
+    <string name="settings_history_body">Save scanned and created codes on this phone</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic">Wallpaper colours</string>
+    <string name="settings_dynamic_body">Tint the app with colours from your wallpaper</string>
+</resources>

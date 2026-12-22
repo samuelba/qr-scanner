@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="create_title">Create</string>
+    <string name="create_subtitle">Turn text into a QR code or barcode</string>
+    <string name="create_mode_qr">QR code</string>
+    <string name="create_mode_barcode">Barcode</string>
+
+    <string name="create_type_text">Text</string>
+    <string name="create_type_link">Link</string>
+    <string name="create_type_wifi">Wi-Fi</string>
+    <string name="create_type_email">Email</string>
+    <string name="create_type_phone">Phone</string>
+    <string name="create_type_sms">SMS</string>
+    <string name="create_type_contact">Contact</string>
+
+    <string name="create_field_text">Text</string>
+    <string name="create_field_text_placeholder">Type anything you like…</string>
+    <string name="create_field_url">Website</string>
+    <string name="create_field_email">Email address</string>
+    <string name="create_field_subject">Subject</string>
+    <string name="create_field_message">Message</string>
+    <string name="create_field_phone">Phone number</string>
+    <string name="create_field_name">Name</string>
+    <string name="create_field_organization">Company</string>
+    <string name="create_field_network">Network name</string>
+    <string name="create_field_password">Password</string>
+    <string name="create_field_barcode">%1$s content</string>
+    <string name="create_toggle_password">Show or hide password</string>
+    <string name="create_wifi_wpa">WPA/WPA2</string>
+    <string name="create_wifi_wep">WEP</string>
+    <string name="create_wifi_open">Open</string>
+    <string name="create_wifi_hidden">Hidden network</string>
+
+    <string name="create_help_ean13">12 digits, or 13 with the check digit</string>
+    <string name="create_help_ean8">7 digits, or 8 with the check digit</string>
+    <string name="create_help_upca">11 digits, or 12 with the check digit</string>
+    <string name="create_help_upce">7 or 8 digits, starting with 0 or 1</string>
+    <string name="create_help_itf">An even number of digits</string>
+    <string name="create_help_codabar">Digits and - $ : / . +</string>
+    <string name="create_help_text">Letters, digits and symbols</string>
+    <string name="create_help_any">Any text</string>
+
+    <string name="create_error_too_long">That\'s too long for this code type</string>
+    <string name="create_error_digits">Use digits only</string>
+    <string name="create_error_length">This code type needs a different number of digits</string>
+    <string name="create_error_check_digit">The last digit (check digit) doesn\'t match</string>
+    <string name="create_error_start_digit">UPC-E codes start with 0 or 1</string>
+    <string name="create_error_characters">Some characters can\'t go in this code type</string>
+    <string name="create_error_failed">This code couldn\'t be created</string>
+
+    <string name="create_preview_empty">Your code appears here as you type</string>
+    <string name="create_style">Style</string>
+    <string name="create_shape_square">Classic</string>
+    <string name="create_shape_dots">Dots</string>
+    <string name="create_save">Save</string>
+    <string name="create_share">Share</string>
+    <string name="create_share_title">Share code</string>
+    <string name="create_saved">Saved to Pictures › QR Scanner</string>
+    <string name="create_export_failed">The picture couldn\'t be saved</string>
+    <string name="create_storage_denied">QR Scanner needs storage access to save pictures</string>
+</resources>
