@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: the history can hold Wi-Fi passwords, so it is never backed up. -->
+<full-backup-content>
+    <exclude domain="database" path="qrscanner-history.db" />
+    <exclude domain="database" path="qrscanner-history.db-shm" />
+    <exclude domain="database" path="qrscanner-history.db-wal" />
+</full-backup-content>

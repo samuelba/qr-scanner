@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The history can hold Wi-Fi passwords, so it moves to a new phone but stays out of the cloud backup. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="qrscanner-history.db" />
+        <exclude domain="database" path="qrscanner-history.db-shm" />
+        <exclude domain="database" path="qrscanner-history.db-wal" />
+    </cloud-backup>
+</data-extraction-rules>
