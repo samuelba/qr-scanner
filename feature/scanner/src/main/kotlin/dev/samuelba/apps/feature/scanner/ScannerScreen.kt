@@ -69,6 +69,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -104,7 +106,7 @@ internal fun ScannerEntry(
                 is ScannerEffect.Feedback -> {
                     if (effect.vibrate) view.confirmHaptic()
                     if (effect.beep) playBeep()
-                    effect.copyText?.let(context::copyToClipboard)
+                    effect.copyText?.let { context.copyToClipboard(it, effect.copySensitive) }
                 }
                 is ScannerEffect.OpenResult -> onOpenResult(effect.code, effect.historyId)
                 ScannerEffect.NoCodeInImage -> snackbar.showSnackbar(noCodeMessage)
@@ -299,10 +301,11 @@ private fun ZoomBar(zoom: Float, onZoom: (Float) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ZoomStep(Icons.Rounded.Remove, stringResource(R.string.scanner_zoom_out)) { onZoom(zoom - 0.1f) }
+        val zoomLabel = stringResource(R.string.scanner_zoom)
         Slider(
             value = zoom,
             onValueChange = onZoom,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).semantics { contentDescription = zoomLabel },
             colors = SliderDefaults.colors(
                 thumbColor = Color.White,
                 activeTrackColor = AppBrand.Cyan,

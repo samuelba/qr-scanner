@@ -10,4 +10,5 @@
     <string name="kind_contact">Contact</string>
     <string name="kind_event">Event</string>
     <string name="kind_product">Product</string>
+    <string name="code_image_description">%1$s picture</string>
 </resources>

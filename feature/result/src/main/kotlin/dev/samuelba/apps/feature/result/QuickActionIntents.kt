@@ -62,7 +62,7 @@ internal fun Context.perform(action: QuickAction, content: CodeContent, rawValue
     QuickAction.OPEN_LINK -> openLink(content)
     QuickAction.CONNECT_WIFI -> (content as? CodeContent.Wifi)?.let { openWifiSettings(it) != WifiJoinOutcome.NO_APP } ?: false
     QuickAction.COPY_PASSWORD -> {
-        (content as? CodeContent.Wifi)?.let { copyToClipboard(it.password) }
+        (content as? CodeContent.Wifi)?.let { copyToClipboard(it.password, sensitive = true) }
         true
     }
     QuickAction.SEND_EMAIL -> sendEmail(content)

@@ -87,7 +87,7 @@ private fun String.isValidWpaPassphrase(): Boolean = length in 8..63 && all { it
 
 internal fun Context.openWifiSettings(network: CodeContent.Wifi): WifiJoinOutcome {
     val password = network.password.takeIf { it.isNotEmpty() && network.security != WifiSecurity.NONE }
-    password?.let(::copyToClipboard)
+    password?.let { copyToClipboard(it, sensitive = true) }
     return when {
         !launchSafely(Intent(Settings.ACTION_WIFI_SETTINGS)) -> WifiJoinOutcome.NO_APP
         password != null -> WifiJoinOutcome.PASSWORD_COPIED

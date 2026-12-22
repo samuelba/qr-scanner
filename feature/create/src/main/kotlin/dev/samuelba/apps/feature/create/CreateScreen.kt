@@ -7,7 +7,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +22,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -63,13 +64,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.samuelba.apps.core.designsystem.component.CodeImage
 import dev.samuelba.apps.core.designsystem.component.AppHeader
+import dev.samuelba.apps.core.designsystem.component.CodeImage
 import dev.samuelba.apps.core.designsystem.component.PrimaryActionButton
 import dev.samuelba.apps.core.designsystem.component.SecondaryActionButton
 import dev.samuelba.apps.core.designsystem.component.SectionLabel
@@ -317,12 +321,13 @@ private fun StyleSection(state: CreateUiState, onEvent: (CreateEvent) -> Unit) {
     Column {
         SectionLabel(stringResource(R.string.create_style))
         Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            modifier = Modifier.horizontalScroll(rememberScrollState()).selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ColorPreset.entries.forEach { preset ->
                 ColorSwatch(
                     color = Color(preset.darkArgb),
+                    name = stringResource(preset.label),
                     selected = preset == state.color,
                     onClick = { onEvent(CreateEvent.ColorSelected(preset)) },
                 )
@@ -348,14 +353,15 @@ private fun StyleSection(state: CreateUiState, onEvent: (CreateEvent) -> Unit) {
 }
 
 @Composable
-private fun ColorSwatch(color: Color, selected: Boolean, onClick: () -> Unit) {
+private fun ColorSwatch(color: Color, name: String, selected: Boolean, onClick: () -> Unit) {
     val ring = MaterialTheme.colorScheme.primary
     Box(
         modifier = Modifier
             .size(48.dp)
             .clip(CircleShape)
             .border(if (selected) 3.dp else 0.dp, if (selected) ring else Color.Transparent, CircleShape)
-            .clickable(onClick = onClick)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .semantics { contentDescription = name }
             .padding(6.dp)
             .clip(CircleShape)
             .background(color),
@@ -364,6 +370,16 @@ private fun ColorSwatch(color: Color, selected: Boolean, onClick: () -> Unit) {
         if (selected) Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
     }
 }
+
+private val ColorPreset.label: Int
+    get() = when (this) {
+        ColorPreset.INK -> R.string.create_color_ink
+        ColorPreset.VIOLET -> R.string.create_color_violet
+        ColorPreset.OCEAN -> R.string.create_color_ocean
+        ColorPreset.FOREST -> R.string.create_color_forest
+        ColorPreset.BERRY -> R.string.create_color_berry
+        ColorPreset.SUNSET -> R.string.create_color_sunset
+    }
 
 @Composable
 private fun InputError.message(): String = stringResource(

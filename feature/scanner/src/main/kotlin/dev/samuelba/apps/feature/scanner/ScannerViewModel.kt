@@ -49,7 +49,12 @@ sealed interface ScannerEvent {
 
 sealed interface ScannerEffect {
     data class OpenResult(val code: DetectedCode, val historyId: Long?) : ScannerEffect
-    data class Feedback(val vibrate: Boolean, val beep: Boolean, val copyText: String?) : ScannerEffect
+    data class Feedback(
+        val vibrate: Boolean,
+        val beep: Boolean,
+        val copyText: String?,
+        val copySensitive: Boolean = false,
+    ) : ScannerEffect
     data object NoCodeInImage : ScannerEffect
     data object ImageUnreadable : ScannerEffect
 }
@@ -177,6 +182,7 @@ class ScannerViewModel @Inject constructor(
                     vibrate = preferences.vibrateOnScan,
                     beep = preferences.beepOnScan,
                     copyText = code.rawValue.takeIf { preferences.autoCopy },
+                    copySensitive = code.rawValue.startsWith("WIFI:", ignoreCase = true),
                 ),
             )
             _effects.send(ScannerEffect.OpenResult(code, historyId))

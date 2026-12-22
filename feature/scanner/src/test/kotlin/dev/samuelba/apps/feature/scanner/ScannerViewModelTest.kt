@@ -49,6 +49,19 @@ class ScannerViewModelTest {
     }
 
     @Test
+    fun `an automatically copied Wi-Fi code is marked sensitive`() = runTest {
+        val wifi = DetectedCode("WIFI:S:Home;T:WPA;P:sparkle2027;;", CodeFormat.QR_CODE)
+        val vm = viewModel(UserSettings(autoCopy = true))
+        vm.effects.test {
+            vm.onEvent(ScannerEvent.CodesDetected(listOf(wifi), 0L))
+            val feedback = awaitItem() as ScannerEffect.Feedback
+            assertEquals(wifi.rawValue, feedback.copyText)
+            assertTrue(feedback.copySensitive)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
     fun `with history off nothing is stored`() = runTest {
         val vm = viewModel(UserSettings(saveHistory = false))
         vm.effects.test {

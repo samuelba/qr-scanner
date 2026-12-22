@@ -3,11 +3,13 @@ package dev.samuelba.apps.core.designsystem.component
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.PersistableBundle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -39,10 +41,18 @@ fun Context.shareText(text: String, chooserTitle: String) {
     launchSafely(Intent.createChooser(send, chooserTitle))
 }
 
-fun Context.copyToClipboard(text: String) {
+/** A [sensitive] text, such as a password, is hidden from the clipboard preview and keyboard suggestions. */
+fun Context.copyToClipboard(text: String, sensitive: Boolean = false) {
     val clipboard = ContextCompat.getSystemService(this, ClipboardManager::class.java) ?: return
-    clipboard.setPrimaryClip(ClipData.newPlainText("QR Scanner", text))
+    val clip = ClipData.newPlainText("QR Scanner", text)
+    if (sensitive) {
+        clip.description.extras = PersistableBundle().apply { putBoolean(EXTRA_IS_SENSITIVE, true) }
+    }
+    clipboard.setPrimaryClip(clip)
 }
+
+private val EXTRA_IS_SENSITIVE =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) ClipDescription.EXTRA_IS_SENSITIVE else "android.content.extra.IS_SENSITIVE"
 
 /**
  * Returns an action that runs [onReady] once the app may write to the picture gallery.

@@ -18,10 +18,16 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.samuelba.apps.core.designsystem.R
 import dev.samuelba.apps.core.domain.render.CodeLayout
 import dev.samuelba.apps.core.model.CodeFormat
 import dev.samuelba.apps.core.model.CodeMatrix
@@ -40,9 +46,14 @@ fun CodeImage(
     val light = Color(style.lightArgb)
     val rects = remember(matrix, format, style.moduleShape) { CodeLayout.rects(matrix, format, style.moduleShape) }
     val aspect = if (matrix.isLinear) 2.3f else matrix.width.toFloat() / matrix.height
+    val description = stringResource(R.string.code_image_description, format.displayName)
 
     Column(
         modifier = modifier
+            .semantics(mergeDescendants = true) {
+                contentDescription = description
+                role = Role.Image
+            }
             .background(light, RoundedCornerShape(24.dp))
             .padding(horizontal = 20.dp, vertical = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

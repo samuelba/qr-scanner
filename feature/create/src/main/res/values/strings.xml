@@ -50,6 +50,12 @@
 
     <string name="create_preview_empty">Your code appears here as you type</string>
     <string name="create_style">Style</string>
+    <string name="create_color_ink">Ink</string>
+    <string name="create_color_violet">Violet</string>
+    <string name="create_color_ocean">Ocean</string>
+    <string name="create_color_forest">Forest</string>
+    <string name="create_color_berry">Berry</string>
+    <string name="create_color_sunset">Sunset</string>
     <string name="create_shape_square">Classic</string>
     <string name="create_shape_dots">Dots</string>
     <string name="create_save">Save</string>

@@ -193,7 +193,7 @@ internal fun ResultScreen(
                     }
                 } + listOf(
                     Tile(Icons.Rounded.ContentCopy, stringResource(R.string.result_action_copy), MaterialTheme.colorScheme.primary) {
-                        context.copyToClipboard(state.rawValue)
+                        context.copyToClipboard(state.rawValue, sensitive = state.content is CodeContent.Wifi)
                         scope.launch { snackbar.showSnackbar(copiedMessage) }
                     },
                     Tile(Icons.Rounded.IosShare, stringResource(R.string.result_action_share_text), MaterialTheme.colorScheme.primary) {
