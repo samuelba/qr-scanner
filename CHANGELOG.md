@@ -5,7 +5,7 @@
 
 ### Bug Fixes
 
-* keep ML Kit registrar constructors in release builds ([5af4f80](https://github.com/samuelba/qr-scanner/commit/5af4f80645432207142c9a4dfa67173d71b9ec4f))
+* keep ML Kit registrar constructors in release builds (@samuelba) ([5af4f80](https://github.com/samuelba/qr-scanner/commit/5af4f80645432207142c9a4dfa67173d71b9ec4f))
 
 ## 1.0.0 (2026-12-22)
 
